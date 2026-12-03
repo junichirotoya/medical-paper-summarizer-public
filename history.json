@@ -1,25 +1,5 @@
 {
   "reported_pmids": {
-    "42223961": {
-      "title": "Cost-Effectiveness of Fecal Immunochemical Testing Alone vs Co-Testing With Helicobacter pylori Stool Antigen.",
-      "reported_at": "2026-06-05T23:14:09.339613"
-    },
-    "42243821": {
-      "title": "Beyond the price tag: a scoping review of the determinants of informal payments in health systems and strategies for curbing them.",
-      "reported_at": "2026-06-05T23:14:09.339613"
-    },
-    "42234847": {
-      "title": "Moving From Keywords to Contextual Meaning: A Commentary on Hybrid Bibliometric Synthesis in Health Research.",
-      "reported_at": "2026-06-05T23:14:09.339613"
-    },
-    "42215964": {
-      "title": "Stakeholder identification and prioritization of barriers to One Health implementation in Ghana's zoonotic disease surveillance and response system: a sequential mixed-methods study.",
-      "reported_at": "2026-06-05T23:14:09.339613"
-    },
-    "42219989": {
-      "title": "Meet the New Health Care Gatekeeper: Your Wearable.",
-      "reported_at": "2026-06-05T23:14:09.339613"
-    },
     "42243914": {
       "title": "Physiotherapists' perception of barriers and facilitators to the implementation of digital health interventions: a scoping review.",
       "reported_at": "2026-06-06T23:07:26.858970"
@@ -895,6 +875,14 @@
     "43081651": {
       "title": "\"Did You Read My Story?\": The Impact of My Life, My Story in the Electronic Health Record on Subsequent Patient-Provider Interactions.",
       "reported_at": "2026-12-02T17:17:08.214975"
+    },
+    "43126474": {
+      "title": "Valuing informal dementia care in the United States: current burden and future projections.",
+      "reported_at": "2026-12-03T21:22:32.690890"
+    },
+    "43126695": {
+      "title": "The Odds and Correlates of Falls in Escitalopram Treated Patients With Agitation due to Alzheimer Disease in the S-CitAD Study.",
+      "reported_at": "2026-12-03T21:22:32.690890"
     }
   }
 }
