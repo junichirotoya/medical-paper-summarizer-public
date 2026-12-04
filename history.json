@@ -1,17 +1,5 @@
 {
   "reported_pmids": {
-    "42243914": {
-      "title": "Physiotherapists' perception of barriers and facilitators to the implementation of digital health interventions: a scoping review.",
-      "reported_at": "2026-06-06T23:07:26.858970"
-    },
-    "42247646": {
-      "title": "Digital and Blended Lifestyle Interventions for Preschool-Aged Children and Families With a Low Socioeconomic Position and the General Population: Scoping Review.",
-      "reported_at": "2026-06-06T23:07:26.858970"
-    },
-    "40831241": {
-      "title": "Co-design of a digital health lifestyle intervention for adults with metabolic dysfunction-associated steatotic liver disease.",
-      "reported_at": "2026-06-06T23:07:26.858970"
-    },
     "41168565": {
       "title": "Regional Disparities in Home-Based Medical Care Utilization in Japan: Ecological Study of Nationwide Claim Data.",
       "reported_at": "2026-06-08T23:13:06.202610"
@@ -883,6 +871,22 @@
     "43126695": {
       "title": "The Odds and Correlates of Falls in Escitalopram Treated Patients With Agitation due to Alzheimer Disease in the S-CitAD Study.",
       "reported_at": "2026-12-03T21:22:32.690890"
+    },
+    "43103499": {
+      "title": "Impact of voluntary assisted dying on health professionals: A systematic review.",
+      "reported_at": "2026-12-04T10:57:29.479289"
+    },
+    "42089733": {
+      "title": "Dedicated day surgery supported by remote patient monitoring for appendicectomy and cholecystectomy procedures: A cost-effectiveness analysis.",
+      "reported_at": "2026-12-04T10:57:29.479289"
+    },
+    "43127130": {
+      "title": "Modernizing Primary Care Regulation in 2026: A Society of General Internal Medicine Position Statement.",
+      "reported_at": "2026-12-04T10:57:29.479289"
+    },
+    "43132577": {
+      "title": "Caregiver Experiences With Hospital at Home in the United States: A Qualitative Study.",
+      "reported_at": "2026-12-04T10:57:29.479289"
     }
   }
 }
