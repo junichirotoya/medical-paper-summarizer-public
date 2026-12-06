@@ -1,9 +1,5 @@
 {
   "reported_pmids": {
-    "41168565": {
-      "title": "Regional Disparities in Home-Based Medical Care Utilization in Japan: Ecological Study of Nationwide Claim Data.",
-      "reported_at": "2026-06-08T23:13:06.202610"
-    },
     "42243837": {
       "title": "Engaging patients in the decarbonisation of primary care: findings from a cross-sectional survey in England.",
       "reported_at": "2026-06-09T23:18:46.387495"
@@ -891,6 +887,10 @@
     "43112517": {
       "title": "Effectiveness of Self-Guided Digital Interventions Targeting Youth Mental Health or Substance Use Disorders: Systematic Review.",
       "reported_at": "2026-12-05T03:24:40.354177"
+    },
+    "43121238": {
+      "title": "Mass-Casualty Management and Crisis Standards of Care in Gaza's Emergency Departments.",
+      "reported_at": "2026-12-06T03:01:03.647476"
     }
   }
 }
