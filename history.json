@@ -1,17 +1,5 @@
 {
   "reported_pmids": {
-    "42243837": {
-      "title": "Engaging patients in the decarbonisation of primary care: findings from a cross-sectional survey in England.",
-      "reported_at": "2026-06-09T23:18:46.387495"
-    },
-    "42235560": {
-      "title": "Chronic kidney disease, complex conditions, and advancing therapeutics: new hope and challenges.",
-      "reported_at": "2026-06-09T23:18:46.387495"
-    },
-    "42251317": {
-      "title": "Internists' deprescribing behavior for proton pump inhibitor therapy: a qualitative study based on the theoretical domains framework internists' deprescribing behavior for PPI therapy.",
-      "reported_at": "2026-06-09T23:18:46.387495"
-    },
     "42242438": {
       "title": "Pain and Opioid Use Among Black and White Patients with Cancer Using Remote Symptom Monitoring.",
       "reported_at": "2026-06-10T23:27:31.823550"
@@ -891,6 +879,10 @@
     "43121238": {
       "title": "Mass-Casualty Management and Crisis Standards of Care in Gaza's Emergency Departments.",
       "reported_at": "2026-12-06T03:01:03.647476"
+    },
+    "43137604": {
+      "title": "The Rise of Virtual Wards and Hospital at Home: Global Challenges and Shared Opportunities.",
+      "reported_at": "2026-12-07T03:03:26.321755"
     }
   }
 }
