@@ -1,9 +1,5 @@
 {
   "reported_pmids": {
-    "42242438": {
-      "title": "Pain and Opioid Use Among Black and White Patients with Cancer Using Remote Symptom Monitoring.",
-      "reported_at": "2026-06-10T23:27:31.823550"
-    },
     "42251343": {
       "title": "Understanding research priorities in home health care: a topic modeling analysis of the health services literature.",
       "reported_at": "2026-06-11T23:25:50.885736"
@@ -883,6 +879,10 @@
     "43137604": {
       "title": "The Rise of Virtual Wards and Hospital at Home: Global Challenges and Shared Opportunities.",
       "reported_at": "2026-12-07T03:03:26.321755"
+    },
+    "43118372": {
+      "title": "The Amplify Sustainable, Adaptable, Fair, Evidence-Based AI (SAFE-AI) Framework: Tutorial and Overview of Its Application for Primary Care Workflows.",
+      "reported_at": "2026-12-08T07:27:09.544909"
     }
   }
 }
