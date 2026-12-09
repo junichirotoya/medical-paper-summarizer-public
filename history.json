@@ -1,13 +1,5 @@
 {
   "reported_pmids": {
-    "42251343": {
-      "title": "Understanding research priorities in home health care: a topic modeling analysis of the health services literature.",
-      "reported_at": "2026-06-11T23:25:50.885736"
-    },
-    "42249362": {
-      "title": "Exploring barriers to and facilitators of adaptation in family caregivers of stroke survivors: a qualitative study.",
-      "reported_at": "2026-06-11T23:25:50.885736"
-    },
     "42271416": {
       "title": "The impacts of public hospital compensation reform on the health workforce compensation and its structure: quasi-experimental evidence in China.",
       "reported_at": "2026-06-12T23:21:01.031238"
@@ -883,6 +875,14 @@
     "43118372": {
       "title": "The Amplify Sustainable, Adaptable, Fair, Evidence-Based AI (SAFE-AI) Framework: Tutorial and Overview of Its Application for Primary Care Workflows.",
       "reported_at": "2026-12-08T07:27:09.544909"
+    },
+    "43153195": {
+      "title": "Telehealth Components and Effects for Symptom Management in Home-Based Palliative Care: Mixed Methods Systematic Review.",
+      "reported_at": "2026-12-09T06:29:35.998126"
+    },
+    "43128040": {
+      "title": "Symptom Burden and Hospice Use of Nursing Home Residents Before Death.",
+      "reported_at": "2026-12-09T06:29:35.998126"
     }
   }
 }
