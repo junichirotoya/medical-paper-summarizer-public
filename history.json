@@ -1,25 +1,5 @@
 {
   "reported_pmids": {
-    "42271416": {
-      "title": "The impacts of public hospital compensation reform on the health workforce compensation and its structure: quasi-experimental evidence in China.",
-      "reported_at": "2026-06-12T23:21:01.031238"
-    },
-    "42265731": {
-      "title": "Development of a core outcome set for studies on centralization of healthcare services.",
-      "reported_at": "2026-06-12T23:21:01.031238"
-    },
-    "42258050": {
-      "title": "Comparative Use of Homecare and Health Services Following Hospitalization with COVID-19, Sepsis, and Influenza: Population-Based Cohort Study.",
-      "reported_at": "2026-06-12T23:21:01.031238"
-    },
-    "42263266": {
-      "title": "Effectiveness of Digital Health Interventions to Improve Self-Care in Patients With Chronic Diseases: Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
-      "reported_at": "2026-06-13T23:08:50.420325"
-    },
-    "42263264": {
-      "title": "Clinical Effects of a Digital Health Intervention for Adults With Type 2 Diabetes in the United States: Retrospective Cohort Study.",
-      "reported_at": "2026-06-13T23:08:50.420325"
-    },
     "42271397": {
       "title": "Youth-friendly health services for tuberculosis care: an integrative review and implementation science synthesis.",
       "reported_at": "2026-06-16T23:26:04.217905"
@@ -883,6 +863,10 @@
     "43128040": {
       "title": "Symptom Burden and Hospice Use of Nursing Home Residents Before Death.",
       "reported_at": "2026-12-09T06:29:35.998126"
+    },
+    "43142732": {
+      "title": "Health Inequality Aversion and Rank-Dependent Income Weights: Evidence From the Netherlands.",
+      "reported_at": "2026-12-11T11:25:32.419034"
     }
   }
 }
