@@ -1,29 +1,5 @@
 {
   "reported_pmids": {
-    "42271397": {
-      "title": "Youth-friendly health services for tuberculosis care: an integrative review and implementation science synthesis.",
-      "reported_at": "2026-06-16T23:26:04.217905"
-    },
-    "42285036": {
-      "title": "Virtual Care and Health Care Access: Pragmatic Evaluation of Implementation, Acceptance, and Use in General Practice and Aged Care Homes.",
-      "reported_at": "2026-06-16T23:26:04.217905"
-    },
-    "42304334": {
-      "title": "Management of COPD and comorbidities in COPD patients by dispensing pharmaceutical care following Global Initiative for Chronic Obstructive Lung Disease-guidelines (GOLD guidelines 2020): a prospective randomized clinical trial.",
-      "reported_at": "2026-06-17T23:28:06.687388"
-    },
-    "42297261": {
-      "title": "Transfusion Use Among Children with Hematologic Malignancies Receiving Concurrent Hospice Care.",
-      "reported_at": "2026-06-17T23:28:06.687388"
-    },
-    "42270018": {
-      "title": "Measuring How Palliative Care is Delivered: Using Provider Sequences as a New Quality Signal.",
-      "reported_at": "2026-06-17T23:28:06.687388"
-    },
-    "42302162": {
-      "title": "A Scoping Review on Strategies for Navigating Conflicting Rights Between Safety and Autonomy in Residential Long-Term Care in the United States.",
-      "reported_at": "2026-06-18T23:47:41.218923"
-    },
     "42308513": {
       "title": "The Warmth of Medicine: The Irreplaceability of Doctors in the Era of Artificial Intelligence.",
       "reported_at": "2026-06-19T23:01:49.252045"
@@ -867,6 +843,26 @@
     "43142732": {
       "title": "Health Inequality Aversion and Rank-Dependent Income Weights: Evidence From the Netherlands.",
       "reported_at": "2026-12-11T11:25:32.419034"
+    },
+    "43193362": {
+      "title": "Use of High-Quality Hospice Care Among Medicare Beneficiaries With Dementia: Association With Home Health Agency Quality.",
+      "reported_at": "2026-12-16T09:43:28.792678"
+    },
+    "43160623": {
+      "title": "Palliative Care in Hospitalized Burn Patients Across the Care Continuum: A Systematic Review.",
+      "reported_at": "2026-12-16T09:43:28.792678"
+    },
+    "43192678": {
+      "title": "Development and Utilization of a Rapid Access Palliative Medicine Service.",
+      "reported_at": "2026-12-16T09:43:28.792678"
+    },
+    "43183245": {
+      "title": "Perspectives on Prognostication and Hospice for Nursing Home Residents Living With Alzheimer's Disease and Related Dementias.",
+      "reported_at": "2026-12-16T09:43:28.792678"
+    },
+    "43166559": {
+      "title": "Multidimensional symptoms and concerns associated with holding on and letting go in hospice patients.",
+      "reported_at": "2026-12-16T09:43:28.792678"
     }
   }
 }
