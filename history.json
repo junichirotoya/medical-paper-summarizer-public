@@ -1,25 +1,5 @@
 {
   "reported_pmids": {
-    "42308513": {
-      "title": "The Warmth of Medicine: The Irreplaceability of Doctors in the Era of Artificial Intelligence.",
-      "reported_at": "2026-06-19T23:01:49.252045"
-    },
-    "42308519": {
-      "title": "Cost-Effectiveness Analysis of Chatbot-Supported Remote Patient Monitoring for Anticoagulation Management: Health Economic Evaluation Within a Pilot Crossover Trial.",
-      "reported_at": "2026-06-19T23:01:49.252045"
-    },
-    "42320022": {
-      "title": "Engagement Trends in Online Vaccine Content: Longitudinal YouTube Study.",
-      "reported_at": "2026-06-19T23:01:49.252045"
-    },
-    "42296528": {
-      "title": "How Online Scheduling Platforms Affect Insurance-Based Disparities in Access to Specialist Outpatient Care in Berlin, Germany: Cross-Sectional Audit Study.",
-      "reported_at": "2026-06-19T23:01:49.252045"
-    },
-    "41795494": {
-      "title": "An AI-assisted framework for the ethical use of machine learning in healthcare.",
-      "reported_at": "2026-06-20T23:11:24.815654"
-    },
     "42330317": {
       "title": "Policy Considerations for National Virtual Hospitals: Global Evidence and the Seha Virtual Hospital Model.",
       "reported_at": "2026-06-22T23:22:32.440856"
@@ -863,6 +843,14 @@
     "43166559": {
       "title": "Multidimensional symptoms and concerns associated with holding on and letting go in hospice patients.",
       "reported_at": "2026-12-16T09:43:28.792678"
+    },
+    "43194266": {
+      "title": "WHO/Europe's Online Forum to Explore How to Protect Youth Mental Health on Digital Platforms.",
+      "reported_at": "2026-12-18T01:16:51.297380"
+    },
+    "43186237": {
+      "title": "Toward Trusted Health Data Reuse: Governance Lessons From China's Trusted Data Spaces.",
+      "reported_at": "2026-12-18T01:16:51.297380"
     }
   }
 }
