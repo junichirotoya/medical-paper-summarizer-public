@@ -1,9 +1,5 @@
 {
   "reported_pmids": {
-    "42325019": {
-      "title": "Billing for Comprehensive Dementia Care Services Among Traditional Medicare Beneficiaries: Implications for the GUIDE Model.",
-      "reported_at": "2026-06-25T23:20:47.720203"
-    },
     "42337537": {
       "title": "Implementing childhood obesity management in Ireland: stakeholder perspectives, priorities and recommendations for practice.",
       "reported_at": "2026-06-26T23:10:07.009565"
@@ -831,6 +827,14 @@
     "43222673": {
       "title": "Data Gravity and Patient Sovereignty: A Framework for the Future of Primary Care.",
       "reported_at": "2026-12-22T03:05:33.166897"
+    },
+    "43211702": {
+      "title": "CLARA: A Generative AI Conversational Agent for Exploring Goals-of-Care in Seriously Ill Patients.",
+      "reported_at": "2026-12-23T01:59:03.711329"
+    },
+    "43198793": {
+      "title": "Documentation and Sharing in Advance Care Planning in Palliative Care: A Scoping Review.",
+      "reported_at": "2026-12-23T01:59:03.711329"
     }
   }
 }
