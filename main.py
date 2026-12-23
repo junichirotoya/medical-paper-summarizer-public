@@ -1,8 +1,9 @@
 """
 医学論文自動収集・要約システム メインスクリプト
 
-PubMed検索 → フィルタリング → AI要約 → Word出力 の
+PubMed検索 → フィルタリング → 素材メール本文の出力 の
 パイプラインをオーケストレーションする。
+要約はAI APIを使わず、素材メールを受け取ったClaudeの定期実行が行う。
 """
 
 import argparse
@@ -17,9 +18,7 @@ import os
 
 from pubmed_searcher import PubMedSearcher
 from paper_filter import PaperFilter
-from ai_summarizer import AISummarizer
-from word_generator import WordGenerator
-from html_generator import HtmlGenerator
+import material_generator
 
 # ロギング設定
 logging.basicConfig(
@@ -61,7 +60,7 @@ def main():
     )
     parser.add_argument(
         "--dry-run", action="store_true",
-        help="AI要約をスキップして検索・フィルタリングのみ実行"
+        help="素材メールの出力と履歴更新をスキップして検索・フィルタリングのみ実行"
     )
     parser.add_argument(
         "--weeks-back", type=int, default=None,
@@ -116,16 +115,8 @@ def main():
         logger.info(f"優先ジャーナル: {config['journals']['tier1']}")
 
     # APIキーの確認
-    gemini_key = os.getenv("GEMINI_API_KEY")
     ncbi_email = os.getenv("NCBI_EMAIL", "user@example.com")
     ncbi_api_key = os.getenv("NCBI_API_KEY")
-
-    if not gemini_key and not args.dry_run:
-        logger.error(
-            "GEMINI_API_KEY が設定されていません。"
-            ".envファイルを確認してください。"
-        )
-        sys.exit(1)
 
     # 検索期間の計算
     days_back = config.get("search", {}).get("days_back", 7)
@@ -170,7 +161,7 @@ def main():
             )
 
         if args.dry_run:
-            logger.info("ドライランモード: AI要約とWord出力をスキップします")
+            logger.info("ドライランモード: 素材メールの出力をスキップします")
             logger.info("━━━ ドライラン完了 ━━━")
 
             # 検索結果サマリーを表示
@@ -183,54 +174,17 @@ def main():
                 logger.info(f"スコア: {paper.priority_score:.1f}")
             return
 
-        # ステップ3: AI要約
-        logger.info("━━━ ステップ3: AI要約生成 ━━━")
-        summarizer = AISummarizer(config, gemini_key)
-
-        # 選出理由を事前生成
-        for paper in top_papers:
-            paper._selection_reason = summarizer.generate_selection_reason(
-                paper
-            )
-
-        top_papers = summarizer.summarize_papers(
-            top_papers,
-            detailed_top_n=config.get("search", {}).get("detailed_top_n", 3)
+        # ステップ3: 素材メール本文の生成
+        logger.info("━━━ ステップ3: 素材メール本文の生成 ━━━")
+        output_dir = Path(
+            args.output_dir or config.get("output", {}).get("directory", "output")
         )
+        theme = config.get("specialties", {}).get("primary", [])
+        result_path = material_generator.generate(top_papers, theme, output_dir)
 
-        # 要約が1本も生成できなかった場合は、空のメールを送らず失敗扱いにする
-        html_gen = HtmlGenerator(config)
-        failed = html_gen.failed_count(top_papers)
-        if failed == len(top_papers):
-            logger.error(
-                "全論文でAI要約の生成に失敗しました。"
-                "メールは生成せず、履歴も更新しません。"
-            )
-            sys.exit(1)
-        if failed:
-            logger.warning(f"{failed}/{len(top_papers)}本で要約に失敗しました")
-
-        # ステップ4: HTMLメール本文の生成（メール画面で直接読めるように）
-        logger.info("━━━ ステップ4: HTMLメール本文生成 ━━━")
-        output_dir = Path(args.output_dir or config.get("output", {}).get("directory", "output"))
-        output_dir.mkdir(exist_ok=True)
-        date_str = datetime.now().strftime("%Y%m%d_%H%M%S")
-        result_path = html_gen.generate(
-            top_papers, str(output_dir / f"医学論文レビュー_{date_str}.html")
-        )
-
-        # Word文書は任意（config.yaml の output.make_word: true のときのみ）
-        if config.get("output", {}).get("make_word", False):
-            word_path = WordGenerator(config).generate(top_papers, None)
-            logger.info(f"Word文書も生成しました: {word_path}")
-
-        # ステップ5: 履歴更新（要約に成功した論文のみ）
-        logger.info("━━━ ステップ5: 履歴更新 ━━━")
-        succeeded = [
-            p for p in top_papers
-            if "要約の生成に失敗" not in p.summary.get("content", "")
-        ]
-        filterer.save_history(succeeded)
+        # ステップ4: 履歴更新（リポジトリへの反映はメール送信の成功後）
+        logger.info("━━━ ステップ4: 履歴更新 ━━━")
+        filterer.save_history(top_papers)
 
         logger.info("=" * 60)
         logger.info("[SUCCESS] 全処理が完了しました")

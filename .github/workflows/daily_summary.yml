@@ -33,7 +33,6 @@ jobs:
       - name: Validate required secrets
         run: |
           missing=""
-          [ -z "$GEMINI_API_KEY" ] && missing="$missing GEMINI_API_KEY"
           [ -z "$NCBI_EMAIL" ] && missing="$missing NCBI_EMAIL"
           [ -z "$NCBI_API_KEY" ] && missing="$missing NCBI_API_KEY"
           [ -z "$GMAIL_USERNAME" ] && missing="$missing GMAIL_USERNAME"
@@ -45,7 +44,6 @@ jobs:
             exit 1
           fi
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
           GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
@@ -59,28 +57,26 @@ jobs:
 
       - name: Run summarizer
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: |
           mkdir -p output
-          rm -f output/*.docx output/*.html
+          rm -f output/material.txt
           python main.py
 
       - name: Find output file
         id: find_file
         run: |
-          HTML_FILE=$(ls -t output/*.html 2>/dev/null | head -n 1 || true)
-          if [ -z "$HTML_FILE" ] || [ ! -f "$HTML_FILE" ]; then
+          if [ ! -s output/material.txt ]; then
             echo "本日の新規論文はありませんでした。メール送信をスキップします。"
             echo "file_found=false" >> $GITHUB_OUTPUT
             exit 0
           fi
-          echo "file_path=$HTML_FILE" >> $GITHUB_OUTPUT
-          echo "file_name=$(basename $HTML_FILE)" >> $GITHUB_OUTPUT
+          echo "date=$(TZ=Asia/Tokyo date +%Y-%m-%d)" >> $GITHUB_OUTPUT
+          echo "count=$(grep -c '^PMID: ' output/material.txt)" >> $GITHUB_OUTPUT
           echo "file_found=true" >> $GITHUB_OUTPUT
 
-      - name: Send Summary via Email
+      - name: Send Material via Email
         if: steps.find_file.outputs.file_found == 'true'
         uses: dawidd6/action-send-mail@v3
         with:
@@ -89,11 +85,10 @@ jobs:
           secure: true
           username: ${{ secrets.GMAIL_USERNAME }}
           password: ${{ secrets.GMAIL_APP_PASSWORD }}
-          subject: 🩺【医学論文レビュー】新着の論文要約をお届けします
+          subject: 【論文素材】${{ steps.find_file.outputs.date }}（${{ steps.find_file.outputs.count }}本）
           to: ${{ secrets.GMAIL_RECIPIENT }}
-          from: "AI論文要約システム"
-          html_body: file://${{ steps.find_file.outputs.file_path }}
-          body: 本日の最新医学論文の要約です。HTML表示に対応したメールソフトでご覧ください。
+          from: "論文収集システム"
+          body: file://output/material.txt
 
       - name: Save history
         run: |
