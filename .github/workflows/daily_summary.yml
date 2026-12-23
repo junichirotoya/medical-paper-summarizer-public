@@ -64,20 +64,20 @@ jobs:
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: |
           mkdir -p output
-          rm -f output/*.docx
+          rm -f output/*.docx output/*.html
           python main.py
 
       - name: Find output file
         id: find_file
         run: |
-          WORD_FILE=$(ls -t output/*.docx 2>/dev/null | head -n 1 || true)
-          if [ -z "$WORD_FILE" ] || [ ! -f "$WORD_FILE" ]; then
+          HTML_FILE=$(ls -t output/*.html 2>/dev/null | head -n 1 || true)
+          if [ -z "$HTML_FILE" ] || [ ! -f "$HTML_FILE" ]; then
             echo "本日の新規論文はありませんでした。メール送信をスキップします。"
             echo "file_found=false" >> $GITHUB_OUTPUT
             exit 0
           fi
-          echo "file_path=$WORD_FILE" >> $GITHUB_OUTPUT
-          echo "file_name=$(basename $WORD_FILE)" >> $GITHUB_OUTPUT
+          echo "file_path=$HTML_FILE" >> $GITHUB_OUTPUT
+          echo "file_name=$(basename $HTML_FILE)" >> $GITHUB_OUTPUT
           echo "file_found=true" >> $GITHUB_OUTPUT
 
       - name: Send Summary via Email
@@ -92,13 +92,8 @@ jobs:
           subject: 🩺【医学論文レビュー】新着の論文要約をお届けします
           to: ${{ secrets.GMAIL_RECIPIENT }}
           from: "AI論文要約システム"
-          body: |
-            本日の最新医学論文の要約が完了しました。
-            添付のWordファイル（${{ steps.find_file.outputs.file_name }}）をご確認ください。
-
-            --
-            自動生成: GitHub Actions
-          attachments: ${{ steps.find_file.outputs.file_path }}
+          html_body: file://${{ steps.find_file.outputs.file_path }}
+          body: 本日の最新医学論文の要約です。HTML表示に対応したメールソフトでご覧ください。
 
       - name: Save history
         run: |

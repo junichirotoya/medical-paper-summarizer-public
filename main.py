@@ -19,6 +19,7 @@ from pubmed_searcher import PubMedSearcher
 from paper_filter import PaperFilter
 from ai_summarizer import AISummarizer
 from word_generator import WordGenerator
+from html_generator import HtmlGenerator
 
 # ロギング設定
 logging.basicConfig(
@@ -197,24 +198,39 @@ def main():
             detailed_top_n=config.get("search", {}).get("detailed_top_n", 3)
         )
 
-        # ステップ4: Word文書生成
-        logger.info("━━━ ステップ4: Word文書生成 ━━━")
-        generator = WordGenerator(config)
-
-        output_path = None
-        if args.output_dir:
-            output_dir = Path(args.output_dir)
-            output_dir.mkdir(exist_ok=True)
-            date_str = datetime.now().strftime("%Y%m%d")
-            output_path = str(
-                output_dir / f"週刊医学論文レビュー_{date_str}.docx"
+        # 要約が1本も生成できなかった場合は、空のメールを送らず失敗扱いにする
+        html_gen = HtmlGenerator(config)
+        failed = html_gen.failed_count(top_papers)
+        if failed == len(top_papers):
+            logger.error(
+                "全論文でAI要約の生成に失敗しました。"
+                "メールは生成せず、履歴も更新しません。"
             )
+            sys.exit(1)
+        if failed:
+            logger.warning(f"{failed}/{len(top_papers)}本で要約に失敗しました")
 
-        result_path = generator.generate(top_papers, output_path)
+        # ステップ4: HTMLメール本文の生成（メール画面で直接読めるように）
+        logger.info("━━━ ステップ4: HTMLメール本文生成 ━━━")
+        output_dir = Path(args.output_dir or config.get("output", {}).get("directory", "output"))
+        output_dir.mkdir(exist_ok=True)
+        date_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+        result_path = html_gen.generate(
+            top_papers, str(output_dir / f"医学論文レビュー_{date_str}.html")
+        )
 
-        # ステップ5: 履歴更新
+        # Word文書は任意（config.yaml の output.make_word: true のときのみ）
+        if config.get("output", {}).get("make_word", False):
+            word_path = WordGenerator(config).generate(top_papers, None)
+            logger.info(f"Word文書も生成しました: {word_path}")
+
+        # ステップ5: 履歴更新（要約に成功した論文のみ）
         logger.info("━━━ ステップ5: 履歴更新 ━━━")
-        filterer.save_history(top_papers)
+        succeeded = [
+            p for p in top_papers
+            if "要約の生成に失敗" not in p.summary.get("content", "")
+        ]
+        filterer.save_history(succeeded)
 
         logger.info("=" * 60)
         logger.info("[SUCCESS] 全処理が完了しました")

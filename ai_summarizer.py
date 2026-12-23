@@ -40,6 +40,34 @@ class AISummarizer:
         self.timeout = self.ai_config.get("timeout", 120)
 
         genai.configure(api_key=api_key)
+        self._discovered = False
+        self.last_error = None
+
+    def _discover_models(self) -> list:
+        """
+        設定のモデルが廃止・利用不可の場合に備え、APIから現在利用可能な
+        Flash系モデルを取得してフォールバック候補に加える（初回のみ）
+        """
+        self._discovered = True
+        try:
+            names = []
+            for m in genai.list_models():
+                methods = getattr(m, "supported_generation_methods", []) or []
+                name = m.name.replace("models/", "")
+                if (
+                    "generateContent" in methods
+                    and "flash" in name
+                    and not any(x in name for x in ("image", "tts", "live", "thinking", "exp", "preview-"))
+                    and name not in self.model_chain
+                ):
+                    names.append(name)
+            # 新しいバージョンを優先
+            names.sort(reverse=True)
+            logger.info(f"自動検出した追加モデル候補: {names[:5]}")
+            return names[:5]
+        except Exception as e:
+            logger.warning(f"モデル一覧の取得に失敗しました: {e}")
+            return []
 
     def _create_model(self, model_name: str):
         """指定モデルのインスタンスを作成する"""
@@ -47,7 +75,7 @@ class AISummarizer:
             model_name=model_name,
             generation_config=genai.GenerationConfig(
                 temperature=0.3,  # 正確性重視で低めの温度
-                max_output_tokens=4096,
+                max_output_tokens=8192,  # 思考トークンで出力が切れないよう余裕を持たせる
             )
         )
 
@@ -63,6 +91,9 @@ class AISummarizer:
         Returns:
             生成されたテキスト（全モデル失敗時はNone）
         """
+        if not self._discovered:
+            extra = self._discover_models()
+            self.model_chain = list(self.model_chain) + extra
         for model_name in self.model_chain:
             for attempt in range(self.max_retries):
                 try:
@@ -82,6 +113,7 @@ class AISummarizer:
                         return response.text
 
                 except Exception as e:
+                    self.last_error = f"{model_name}: {e}"
                     error_msg = str(e).lower()
                     logger.warning(
                         f"モデル {model_name} でエラー "
@@ -103,7 +135,7 @@ class AISummarizer:
                         logger.info(f"  {wait}秒後にリトライ...")
                         time.sleep(wait)
 
-        logger.error("全モデルで生成に失敗しました")
+        logger.error(f"全モデルで生成に失敗しました（最後のエラー: {self.last_error}）")
         return None
 
     def summarize_papers(
