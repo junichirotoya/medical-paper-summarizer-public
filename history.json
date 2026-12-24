@@ -1,21 +1,5 @@
 {
   "reported_pmids": {
-    "42337537": {
-      "title": "Implementing childhood obesity management in Ireland: stakeholder perspectives, priorities and recommendations for practice.",
-      "reported_at": "2026-06-26T23:10:07.009565"
-    },
-    "42337541": {
-      "title": "Economic burden of MDR/RR-TB and implementation of a treatment subsidy policy in Lishui City, China: a retrospective study following strobe guidelines.",
-      "reported_at": "2026-06-26T23:10:07.009565"
-    },
-    "42330487": {
-      "title": "Solidarity or Segregation? ChatGPT Health and US Health Care Disparities.",
-      "reported_at": "2026-06-26T23:10:07.009565"
-    },
-    "42323618": {
-      "title": "The influence of policy narratives on evidence-informed decision-making in health policy - an analysis of Swedish healthcare policies from 1992 to 2024.",
-      "reported_at": "2026-06-26T23:10:07.009565"
-    },
     "42361277": {
       "title": "Physical Activity Interventions Using Digital Health Interventions for Cancer-Related Fatigue in People With a History of Cancer: Scoping Review.",
       "reported_at": "2026-06-27T23:04:25.809674"
@@ -599,6 +583,14 @@
     "43198793": {
       "title": "Documentation and Sharing in Advance Care Planning in Palliative Care: A Scoping Review.",
       "reported_at": "2026-12-23T05:47:11.979714"
+    },
+    "43221989": {
+      "title": "Exploring Digital Phenotyping and Functional Outcomes in Older Adults With Chronic Diseases and Geriatric Syndromes: Scoping Review.",
+      "reported_at": "2026-12-24T02:16:51.199087"
+    },
+    "43226665": {
+      "title": "Healthcare Tasks Provided by Family Caregivers of Persons Living With Dementia and Associations With Caregiver Confidence.",
+      "reported_at": "2026-12-24T02:16:51.199087"
     }
   }
 }
