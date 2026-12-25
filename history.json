@@ -1,9 +1,5 @@
 {
   "reported_pmids": {
-    "42361277": {
-      "title": "Physical Activity Interventions Using Digital Health Interventions for Cancer-Related Fatigue in People With a History of Cancer: Scoping Review.",
-      "reported_at": "2026-06-27T23:04:25.809674"
-    },
     "42374472": {
       "title": "Determinants of digital home spirometer use and quality parameters in management of patients with chronic obstructive respiratory disease and asthma in general practice: a mixed methods study.",
       "reported_at": "2026-06-30T23:16:07.051851"
@@ -591,6 +587,14 @@
     "43226665": {
       "title": "Healthcare Tasks Provided by Family Caregivers of Persons Living With Dementia and Associations With Caregiver Confidence.",
       "reported_at": "2026-12-24T02:16:51.199087"
+    },
+    "43233354": {
+      "title": "Getting on the Same Page for Physical Activity Monitoring With WHO's Target Product Profile for Wrist Wearables.",
+      "reported_at": "2026-12-25T02:12:47.189371"
+    },
+    "43222675": {
+      "title": "From Evidence To Engagement: A Tutorial On Strategic Health Research Dissemination From The SUMMIT Trial.",
+      "reported_at": "2026-12-25T02:12:47.189371"
     }
   }
 }
