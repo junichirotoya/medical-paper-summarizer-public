@@ -1,33 +1,5 @@
 {
   "reported_pmids": {
-    "42374472": {
-      "title": "Determinants of digital home spirometer use and quality parameters in management of patients with chronic obstructive respiratory disease and asthma in general practice: a mixed methods study.",
-      "reported_at": "2026-06-30T23:16:07.051851"
-    },
-    "42363222": {
-      "title": "Integrating emergency medicine-directed urgent care into a federally qualified health center: case report from a health professional shortage area.",
-      "reported_at": "2026-06-30T23:16:07.051851"
-    },
-    "41956303": {
-      "title": "Five-Element Music and VR for Pain and Psychological Distress in Advanced Cancer: A Randomized Trial.",
-      "reported_at": "2026-07-01T23:19:42.952457"
-    },
-    "42372996": {
-      "title": "Coping with Breathlessness in Individuals with Lung Diseases: A Systematic Review and Meta-Synthesis.",
-      "reported_at": "2026-07-01T23:19:42.952457"
-    },
-    "42377713": {
-      "title": "Trainee-Led Patient Education to Increase Advance Care Planning in a Geriatric Primary Care Clinic.",
-      "reported_at": "2026-07-01T23:19:42.952457"
-    },
-    "42374507": {
-      "title": "Latent transition analysis of end-of-life care trajectories among cancer patients in South Korea: a nationwide cohort study.",
-      "reported_at": "2026-07-01T23:19:42.952457"
-    },
-    "41985792": {
-      "title": "\"They're exhausted\": Hospice Staff Views on Caring for Patients and Families Impacted By Dementia.",
-      "reported_at": "2026-07-01T23:19:42.952457"
-    },
     "42386685": {
       "title": "Correlates and predictors of self-efficacy among dementia caregivers: D-CARE findings.",
       "reported_at": "2026-07-02T23:11:02.866925"
@@ -599,6 +571,10 @@
     "43233476": {
       "title": "Comparative Effectiveness of AI-Based and Other Digital Health Interventions for Smoking Cessation by Decision and Adaptation Mechanism: Systematic Review and Network Meta-Analysis.",
       "reported_at": "2026-12-26T02:04:24.881949"
+    },
+    "43226705": {
+      "title": "Developing Safety and Quality Standards for Direct-to-Consumer Digital Clinics in Australia: Modified Delphi Study.",
+      "reported_at": "2026-12-29T04:08:32.496596"
     }
   }
 }
