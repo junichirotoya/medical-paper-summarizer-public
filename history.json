@@ -1,17 +1,5 @@
 {
   "reported_pmids": {
-    "42386685": {
-      "title": "Correlates and predictors of self-efficacy among dementia caregivers: D-CARE findings.",
-      "reported_at": "2026-07-02T23:11:02.866925"
-    },
-    "42387891": {
-      "title": "Practice Environment and Job Outcomes Among Primary Care Nurse Practitioners Caring for Patients With Dementia.",
-      "reported_at": "2026-07-02T23:11:02.866925"
-    },
-    "42363163": {
-      "title": "Prevention and preparedness for missing episodes in the care of persons living with dementia in Sweden - a document study.",
-      "reported_at": "2026-07-02T23:11:02.866925"
-    },
     "42380969": {
       "title": "Achieving universal health coverage through public health expenditure: an analysis of trends in 187 countries between 2000 and 2021.",
       "reported_at": "2026-07-03T23:07:59.847176"
@@ -575,6 +563,10 @@
     "43226705": {
       "title": "Developing Safety and Quality Standards for Direct-to-Consumer Digital Clinics in Australia: Modified Delphi Study.",
       "reported_at": "2026-12-29T04:08:32.496596"
+    },
+    "43250881": {
+      "title": "Building Serious Illness Communication Competency During Gastroenterology Fellowship: A Pilot Study.",
+      "reported_at": "2026-12-30T02:29:33.136412"
     }
   }
 }
